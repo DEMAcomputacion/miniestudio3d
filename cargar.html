@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0d0f">
+<title>Cargar productos · mini estudio 3d</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0f; --bg2:#15151a; --bg3:#1e1e26; --bg-blur:rgba(13,13,15,.8);
+  --text:#f4f2f5; --muted:#9a95a3; --soft:#c9c4d1; --line:#26262f; --line2:#30303c;
+  --acento:#ff7a1a; --acento2:#ff4d2d; --acento-soft:rgba(255,122,26,.15);
+  --ok:#25D366; --rojo:#ff5c7a; --radio:16px; --grad:linear-gradient(120deg,#ff8a1e,#ff4d2d)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+::selection{background:var(--acento);color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+
+header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.markimg{width:38px;height:38px;object-fit:contain}
+header h1{font-size:18px;font-weight:800}
+header .sub{font-size:12px;color:var(--muted);font-weight:500}
+header b.nm{font-weight:700}
+header b.nm .o{color:var(--acento)}
+
+.aviso{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radio);padding:14px 16px;margin:14px 0 20px;font-size:13px;color:var(--soft)}
+.aviso b{color:var(--text)}
+.pasos{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.paso{background:var(--acento-soft);color:var(--acento);font-weight:700;font-size:11.5px;padding:5px 11px;border-radius:999px}
+a.volver{display:inline-flex;align-items:center;gap:5px;color:var(--acento);font-weight:700;font-size:13px;text-decoration:none;margin-top:10px}
+
+.layout{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:800px){.layout{grid-template-columns:360px 1fr;align-items:start}}
+
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h2{font-size:15px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+@media(min-width:800px){.formPanel{position:sticky;top:18px}}
+
+.campo{margin-bottom:13px}
+.campo label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.campo input,.campo textarea{width:100%;border:1px solid var(--line2);border-radius:11px;padding:11px 13px;
+  font-size:14px;font-family:inherit;outline:none;color:var(--text);background:var(--bg3);transition:border-color .2s}
+.campo input::placeholder,.campo textarea::placeholder{color:var(--muted)}
+.campo input:focus,.campo textarea:focus{border-color:var(--acento)}
+.campo textarea{resize:vertical;min-height:60px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.dropfoto{border:2px dashed var(--line2);border-radius:13px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg3);position:relative;display:block}
+.dropfoto:hover{border-color:var(--acento)}
+.dropfoto.conimg{padding:0;border-style:solid;overflow:hidden}
+.dropfoto img{width:100%;height:160px;object-fit:cover;display:block}
+.dropfoto .quitarfoto{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:16px;display:grid;place-items:center;border:none;cursor:pointer}
+.dropfoto .ph{color:var(--muted);font-size:13px}
+.dropfoto .ph .ic{font-size:28px;display:block;margin-bottom:6px}
+.dropfoto input[type=file]{display:none}
+
+.btns{display:flex;gap:9px;margin-top:4px}
+.btn{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s;border:none;cursor:pointer;color:var(--text)}
+.btn:active{transform:scale(.97)}
+.btn.primario{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(255,62,138,.28)}
+.btn.sec{background:var(--bg3);color:var(--soft)}
+
+.contador{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px}
+.contador b{color:var(--acento)}
+
+.lista{display:flex;flex-direction:column;gap:10px}
+.fila{display:flex;gap:11px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px;align-items:center}
+.fila.edit{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento-soft)}
+.fila .mini{width:50px;height:62px;border-radius:9px;overflow:hidden;flex-shrink:0;background:var(--bg3);display:grid;place-items:center}
+.fila .mini img{width:100%;height:100%;object-fit:cover}
+.fila .mini .ini{font-weight:700;color:var(--acento);font-size:19px;font-family:'Poppins',sans-serif;font-style:italic}
+.fila .inf{flex:1;min-width:0}
+.fila .inf h4{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .inf .meta{font-size:11.5px;color:var(--muted);font-weight:500}
+.fila .inf .pr{font-size:14px;font-weight:800}
+.fila .inf .pr .an{font-size:11px;color:var(--muted);text-decoration:line-through;font-weight:500;margin-left:5px}
+.fila .acc{display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.fila .acc button{width:32px;height:28px;border-radius:8px;font-size:14px;display:grid;place-items:center;background:var(--bg3);border:1px solid var(--line);cursor:pointer}
+.fila .mover{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
+.fila .mover button{width:26px;height:24px;border-radius:7px;background:var(--bg3);border:1px solid var(--line);font-size:11px;display:grid;place-items:center;color:var(--muted);cursor:pointer}
+
+.vacio-lista{text-align:center;padding:40px 15px;color:var(--muted);font-size:13.5px}
+.vacio-lista .e{font-size:40px;margin-bottom:10px}
+
+.descargar{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg2) 72%,transparent);padding:16px 0 4px;margin-top:16px}
+.btn-desc{width:100%;background:var(--ok);color:#fff;font-weight:800;font-size:15px;padding:15px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 18px rgba(37,211,102,.28);transition:transform .12s;border:none;cursor:pointer}
+.btn-desc:active{transform:scale(.98)}
+.btn-desc:disabled{filter:grayscale(.6);opacity:.5;box-shadow:none}
+.hint{text-align:center;font-size:11.5px;color:var(--muted);margin-top:8px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:80;
+  background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:700;
+  opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--rojo);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acento)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="markimg" id="brandMark" alt="mini estudio 3d" src="logo-icon-dark.png">
+    <div>
+      <h1>Cargar productos</h1>
+      <div class="sub"><b class="nm">mini <span class="o">estudio</span></b> · sin base de datos, todo en un archivo</div>
+    </div>
+  </header>
+
+  <div class="aviso">
+    Acá armás tu lista de productos. Cuando termines, apretá <b>“Descargar productos.js”</b> y <b>reemplazá</b> ese archivo en tu carpeta. ¡Eso actualiza la tienda! Tu trabajo se guarda solo en este navegador mientras editás.
+    <div class="pasos">
+      <span class="paso">1 · Cargás productos</span>
+      <span class="paso">2 · Descargás productos.js</span>
+      <span class="paso">3 · Lo pegás en la carpeta</span>
+    </div>
+    <a class="volver" href="index.html">👁 Ver cómo quedó la tienda</a>
+  </div>
+
+  <div class="layout">
+    <div class="panel formPanel">
+      <h2 id="formTitulo">➕ Nuevo producto</h2>
+      <div class="campo"><label>Nombre *</label>
+        <input type="text" id="fNombre" placeholder="Ej: Llavero personalizado 3D" maxlength="80"></div>
+      <div class="dos">
+        <div class="campo"><label>Precio ($) *</label><input type="number" id="fPrecio" placeholder="4800" min="0" inputmode="numeric"></div>
+        <div class="campo"><label>Precio tachado (opc.)</label><input type="number" id="fAntes" placeholder="6000" min="0" inputmode="numeric"></div>
+      </div>
+      <div class="campo"><label>Categoría</label>
+        <input type="text" id="fCategoria" placeholder="Ej: Figuras, Deco, Llaveros..." list="catsExist" maxlength="40">
+        <datalist id="catsExist"></datalist></div>
+      <div class="campo"><label>Descripción (opcional)</label>
+        <textarea id="fDesc" placeholder="Material, tamaño, colores, detalles..." maxlength="300"></textarea></div>
+      <div class="campo"><label>Foto (opcional)</label>
+        <label class="dropfoto" id="drop">
+          <input type="file" id="fFoto" accept="image/*">
+          <div class="ph" id="dropPh"><span class="ic">📷</span>Tocá para elegir una foto<br><small>Se achica sola. Si no ponés, se muestra un recuadro de color.</small></div>
+        </label></div>
+      <label class="chk"><input type="checkbox" id="fDestacado"> Marcar como destacado ♥</label>
+      <div class="btns">
+        <button class="btn primario" id="btnGuardar">Agregar producto</button>
+        <button class="btn sec" id="btnCancelar" style="display:none;flex:0 0 auto;padding:12px 16px">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📦 Tus productos</h2>
+      <div class="contador">Tenés <b id="cont">0</b> producto(s) · máximo recomendado 50</div>
+      <div class="lista" id="lista"></div>
+      <div class="vacio-lista" id="vacioLista"><div class="e">📭</div>Todavía no cargaste productos.<br>Completá el formulario y apretá “Agregar producto”.</div>
+      <div class="descargar">
+        <button class="btn-desc" id="btnDescargar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Descargar productos.js</button>
+        <div class="hint">Reemplazá el archivo productos.js en tu carpeta con el que se descarga.</div>
+        <div style="display:flex;gap:9px;margin-top:10px">
+          <button class="btn sec" id="btnImportar" style="font-size:12.5px;padding:10px">📂 Importar productos.js</button>
+          <button class="btn sec" id="btnBorrarTodo" style="font-size:12.5px;padding:10px;flex:0 0 auto;color:var(--rojo)">🗑 Vaciar</button>
+        </div>
+        <input type="file" id="importFile" accept=".js,.json" style="display:none">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const LS='productos_me3d_borrador';
+  let productos=cargar(), fotoActual='', editIndex=-1;
+
+  function cargar(){ try{ const d=JSON.parse(localStorage.getItem(LS)); return Array.isArray(d)?d:[]; }catch(e){ return []; } }
+  function guardar(){ try{ localStorage.setItem(LS,JSON.stringify(productos)); }catch(e){ toast('No se pudo autoguardar (foto muy grande)','err'); } }
+  const fmt=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0});
+  function esc(s){ return (s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+  $('fFoto').addEventListener('change',onFoto);
+  function onFoto(e){ const f=e.target.files[0]; if(!f)return; const img=new Image(),rd=new FileReader();
+    rd.onload=()=>{ img.onload=()=>procesar(img); img.src=rd.result; }; rd.readAsDataURL(f); }
+  function procesar(img){ const MAX=900; let w=img.width,h=img.height;
+    if(w>h&&w>MAX){ h=h*MAX/w; w=MAX; } else if(h>MAX){ w=w*MAX/h; h=MAX; }
+    const cv=document.createElement('canvas'); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(img,0,0,w,h);
+    fotoActual=cv.toDataURL('image/jpeg',0.8); pintarDrop(); }
+  function pintarDrop(){ const d=$('drop');
+    if(fotoActual){ d.classList.add('conimg');
+      d.innerHTML=`<input type="file" id="fFoto" accept="image/*"><img src="${fotoActual}"><button type="button" class="quitarfoto" id="quitarFoto">✕</button>`;
+      $('fFoto').addEventListener('change',onFoto);
+      $('quitarFoto').onclick=ev=>{ ev.preventDefault();ev.stopPropagation(); fotoActual=''; resetDrop(); }; }
+    else resetDrop(); }
+  function resetDrop(){ const d=$('drop'); d.classList.remove('conimg');
+    d.innerHTML=`<input type="file" id="fFoto" accept="image/*"><div class="ph"><span class="ic">📷</span>Tocá para elegir una foto<br><small>Se achica sola. Si no ponés, se muestra un recuadro de color.</small></div>`;
+    $('fFoto').addEventListener('change',onFoto); }
+
+  $('btnGuardar').onclick=()=>{
+    const nombre=$('fNombre').value.trim(), precio=parseInt($('fPrecio').value,10);
+    if(!nombre){ toast('Poné un nombre','err'); $('fNombre').focus(); return; }
+    if(isNaN(precio)||precio<0){ toast('Poné un precio válido','err'); $('fPrecio').focus(); return; }
+    const p={ nombre, precio, antes:parseInt($('fAntes').value,10)||0,
+      categoria:$('fCategoria').value.trim()||'Otros', descripcion:$('fDesc').value.trim(),
+      img:fotoActual, destacado:$('fDestacado').checked };
+    if(editIndex>=0){ productos[editIndex]=p; toast('Producto actualizado ✓'); }
+    else{ productos.push(p); toast('Producto agregado ✓'); }
+    guardar(); limpiarForm(); pintar(); };
+  $('btnCancelar').onclick=limpiarForm;
+
+  function limpiarForm(){ editIndex=-1; fotoActual='';
+    ['fNombre','fPrecio','fAntes','fCategoria','fDesc'].forEach(id=>$(id).value='');
+    $('fDestacado').checked=false; resetDrop();
+    $('formTitulo').textContent='➕ Nuevo producto'; $('btnGuardar').textContent='Agregar producto'; $('btnCancelar').style.display='none'; }
+
+  function editar(i){ const p=productos[i]; editIndex=i; fotoActual=p.img||'';
+    $('fNombre').value=p.nombre||''; $('fPrecio').value=p.precio||''; $('fAntes').value=p.antes||'';
+    $('fCategoria').value=p.categoria||''; $('fDesc').value=p.descripcion||''; $('fDestacado').checked=!!p.destacado;
+    pintarDrop(); $('formTitulo').textContent='✏️ Editando producto'; $('btnGuardar').textContent='Guardar cambios';
+    $('btnCancelar').style.display='block'; pintar(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+  function pintar(){ $('cont').textContent=productos.length;
+    $('vacioLista').style.display=productos.length?'none':'block'; $('btnDescargar').disabled=!productos.length;
+    const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))];
+    $('catsExist').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+    $('lista').innerHTML=productos.map((p,i)=>{
+      const mini=p.img?`<img src="${p.img}">`:`<span class="ini">${(p.nombre||'?').trim()[0].toUpperCase()}</span>`;
+      const off=p.antes>p.precio?` <span class="an">${fmt.format(p.antes)}</span>`:'';
+      return `<div class="fila ${i===editIndex?'edit':''}">
+        <div class="mover"><button ${i===0?'disabled style=opacity:.3':''} data-up="${i}">▲</button><button ${i===productos.length-1?'disabled style=opacity:.3':''} data-down="${i}">▼</button></div>
+        <div class="mini">${mini}</div>
+        <div class="inf"><h4>${esc(p.nombre)} ${p.destacado?'♥':''}</h4><div class="meta">${esc(p.categoria||'Otros')}</div><div class="pr">${fmt.format(p.precio)}${off}</div></div>
+        <div class="acc"><button data-edit="${i}" title="Editar">✏️</button><button data-del="${i}" title="Borrar">🗑️</button></div>
+      </div>`; }).join(''); }
+
+  $('lista').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]'),up=e.target.closest('[data-up]'),dn=e.target.closest('[data-down]');
+    if(ed) editar(+ed.dataset.edit);
+    else if(dl){ const i=+dl.dataset.del; if(confirm('¿Borrar "'+productos[i].nombre+'"?')){ productos.splice(i,1); if(editIndex===i)limpiarForm(); guardar(); pintar(); } }
+    else if(up){ const i=+up.dataset.up; [productos[i-1],productos[i]]=[productos[i],productos[i-1]]; guardar(); pintar(); }
+    else if(dn){ const i=+dn.dataset.down; [productos[i+1],productos[i]]=[productos[i],productos[i+1]]; guardar(); pintar(); } });
+
+  $('btnDescargar').onclick=()=>{ if(!productos.length)return;
+    const cuerpo=productos.map(p=>'  {\n'+
+      `    nombre: ${JSON.stringify(p.nombre)},\n    precio: ${p.precio},\n    antes: ${p.antes||0},\n`+
+      `    categoria: ${JSON.stringify(p.categoria||'Otros')},\n    descripcion: ${JSON.stringify(p.descripcion||'')},\n`+
+      `    img: ${JSON.stringify(p.img||'')}${p.destacado?',\n    destacado: true':''}\n  }`).join(',\n');
+    const txt=`/* MINI ESTUDIO 3D — productos generados con cargar.html\n   Generado: ${new Date().toLocaleString('es-AR')}\n   Para editar: abrí cargar.html, importá este archivo y seguí cargando. */\n\nwindow.PRODUCTOS = [\n${cuerpo}\n];\n`;
+    const blob=new Blob([txt],{type:'text/javascript'}); const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='productos.js'; a.click(); URL.revokeObjectURL(a.href);
+    toast('¡Descargado! Ahora reemplazalo en tu carpeta 📂'); };
+
+  $('btnImportar').onclick=()=>$('importFile').click();
+  $('importFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+    rd.onload=()=>{ try{ let arr; const t=rd.result;
+      if(f.name.endsWith('.json')) arr=JSON.parse(t);
+      else{ const sandbox={window:{}}; new Function('window',t)(sandbox.window); arr=sandbox.window.PRODUCTOS; }
+      if(!Array.isArray(arr)) throw 0;
+      productos=arr.map(p=>({nombre:p.nombre||'',precio:+p.precio||0,antes:+p.antes||0,categoria:p.categoria||'Otros',descripcion:p.descripcion||'',img:p.img||'',destacado:!!p.destacado}));
+      guardar(); limpiarForm(); pintar(); toast(`Importados ${productos.length} productos ✓`);
+    }catch(err){ toast('No pude leer ese archivo','err'); } };
+    rd.readAsText(f); e.target.value=''; });
+
+  $('btnBorrarTodo').onclick=()=>{ if(!productos.length)return;
+    if(confirm('¿Vaciar toda la lista? (no afecta el archivo ya descargado)')){ productos=[]; guardar(); limpiarForm(); pintar(); toast('Lista vaciada'); } };
+
+  let tt; function toast(m,tipo){ const t=$('toast'); t.textContent=m; t.className='toast ver'+(tipo==='err'?' err':''); clearTimeout(tt); tt=setTimeout(()=>t.className='toast',2000); }
+  pintar();
+})();
+</script>
+</body>
+</html>

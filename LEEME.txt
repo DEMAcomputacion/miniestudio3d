@@ -1,0 +1,61 @@
+===========================================
+   MINI ESTUDIO 3D — TU TIENDA DIGITAL
+===========================================
+
+IMPORTANTE: todos los archivos van JUNTOS en la misma
+carpeta. Si movés uno, movelos todos.
+
+Archivos principales:
+
+  • index.html      -> LA TIENDA (lo que ve tu cliente)
+  • cargar.html     -> PANEL para cargar tus productos
+  • productos.js    -> la lista de productos (se genera sola)
+
+Archivos del logo / marca (no hace falta tocarlos):
+
+  • logo.js            -> el logo que usa la tienda
+  • logo-icon.png      -> ícono (tema claro)
+  • logo-icon-dark.png -> ícono (tema oscuro)
+  • favicon.png        -> ícono de la pestaña del navegador
+
+
+-------------------------------------------
+PARA CARGAR / EDITAR TUS PRODUCTOS
+-------------------------------------------
+1. Doble clic en "cargar.html".
+2. Completá nombre, precio, categoría, foto, etc.
+   y apretá "Agregar producto". Repetí por cada uno.
+   (podés editar, borrar y reordenar la lista)
+3. Apretá "Descargar productos.js".
+4. Guardá/reemplazá ese productos.js en ESTA carpeta
+   (pisá el que ya está).
+5. Listo: abrí index.html y vas a ver tus productos.
+
+Tu trabajo en cargar.html se guarda solo en el navegador,
+así que podés cerrar y seguir después. Para retomar en otra
+compu, usá el botón "Importar productos.js".
+
+
+-------------------------------------------
+CÓMO FUNCIONA EL PEDIDO
+-------------------------------------------
+El cliente navega, agrega al carrito y toca
+"Confirmar por WhatsApp". Se abre WhatsApp con el pedido
+ya escrito (productos, cantidades y total) listo para
+mandarte. No hay pagos ni servidor: vos coordinás por chat.
+
+El pedido llega a este WhatsApp:  +54 9 2622 35-9006
+(si el número no es correcto, abrí index.html con el
+Bloc de notas y cambiá el campo "whatsapp" en la parte
+de CONFIGURACIÓN, arriba de todo.)
+
+
+-------------------------------------------
+PARA PONER LA TIENDA ONLINE (opcional)
+-------------------------------------------
+Como no tiene servidor, la podés subir gratis a lugares
+como Netlify Drop (netlify.com/drop) o GitHub Pages:
+subí los 3 archivos y te dan un link para compartir por
+WhatsApp, Instagram, etc.
+
+Avisame si querés que te deje un link online directo.
