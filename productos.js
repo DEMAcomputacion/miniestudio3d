@@ -1,78 +1,213 @@
-/* ============================================================
-   MINI ESTUDIO 3D — LISTA DE PRODUCTOS
-   ------------------------------------------------------------
-   No hace falta saber programar. La forma más fácil de editar
-   esto es abrir "cargar.html" (doble clic), cargar tus productos
-   con fotos y apretar "Descargar productos.js" para reemplazar
-   este archivo.
-
-   Si querés editar a mano igual se puede: cada producto es un
-   bloque entre llaves { }. Copiá uno, cambiá los datos y
-   separalo del anterior con una coma.
-
-   Campos:
-     nombre      -> texto (obligatorio)
-     precio      -> número, sin puntos ni símbolos. Ej: 4800
-     antes       -> precio tachado (opcional). 0 = sin oferta
-     categoria   -> texto. Se agrupan solas en la tienda
-     descripcion -> texto (opcional)
-     img         -> foto. Dejala en "" y se muestra un recuadro
-                    lindo automático. El editor la completa sola.
-     destacado   -> true para resaltar el producto (opcional)
-
-   Los productos de abajo son EJEMPLOS para que veas el diseño.
-   Borralos y poné los tuyos (o usá cargar.html).
-   ============================================================ */
+/* MINI ESTUDIO 3D — catálogo real (generado desde la planilla)
+   Precio = gramos*170 + horas*900, redondeado a $100.
+   img: ""  -> recuadro de color automático
+        "media/archivo.webm" o ".gif"/".jpg" -> poné el archivo en la carpeta media/
+   Editá fácil desde cargar.html. */
 
 window.PRODUCTOS = [
   {
-    nombre: "Llavero personalizado 3D",
-    precio: 2500,
+    nombre: "Mini Rompecabezas Hexagonal",
+    precio: 21600,
     antes: 0,
-    categoria: "Llaveros",
-    descripcion: "Con el nombre o diseño que quieras. Varios colores disponibles.",
+    categoria: "Fidgets",
+    descripcion: "juguete antiestrés hexagonal genial",
+    img: ""
+  },
+  {
+    nombre: "Fidget de Empanadilla",
+    precio: 11300,
+    antes: 0,
+    categoria: "Fidgets",
+    descripcion: "Una empanadilla sonriente con una cáscara plegable y un sencillo mecanismo de apretar y soltar",
+    img: ""
+  },
+  {
+    nombre: "Gusano Morph",
+    precio: 5100,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "¿Tienes estrés y quieres jugar con algo silencioso? el gusano Morph es para ti",
     img: "",
     destacado: true
   },
   {
-    nombre: "Maceta cactus geométrica",
-    precio: 4800,
-    antes: 6000,
-    categoria: "Hogar y deco",
-    descripcion: "Maceta chica ideal para suculentas. Diseño low-poly.",
-    img: ""
+    nombre: "Serpiente Cascabel Flexible",
+    precio: 9200,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "Llegó la hermana de la Serpiente Loca, y esta vez con cascabel de verdad! El cuerpo es acordeonado y flexible así que se mueve se enrolla y se desliza en la mano",
+    img: "",
+    destacado: true
   },
   {
-    nombre: "Figura articulada dragón",
-    precio: 9900,
+    nombre: "Lindo Conejito (Nijntje)",
+    precio: 2800,
     antes: 0,
     categoria: "Figuras",
-    descripcion: "Articulada, se mueve. 18 cm. Un golazo para regalar.",
+    descripcion: "Esta es una linda figurita de conejito.",
+    img: ""
+  },
+  {
+    nombre: "Soporte de esponja",
+    precio: 6000,
+    antes: 0,
+    categoria: "Hogar",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Cortador de galletas de Minecraft",
+    precio: 6200,
+    antes: 0,
+    categoria: "Hogar",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Ladrillo Cuántico Transparente",
+    precio: 19700,
+    antes: 0,
+    categoria: "Figuras",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Rock Sahur",
+    precio: 2900,
+    antes: 0,
+    categoria: "Figuras",
+    descripcion: "En un mundo donde “Tung Tung Sahur” ya no es lo suficientemente ruidoso… Él llega. La Roca. El despertador impreso en 3D.",
+    img: ""
+  },
+  {
+    nombre: "Gubby",
+    precio: 65500,
+    antes: 0,
+    categoria: "Figuras",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Sr. Snek 2",
+    precio: 18800,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "¡El popular Mr. Snek ha vuelto!",
     img: "",
     destacado: true
   },
   {
-    nombre: "Organizador de escritorio",
-    precio: 6500,
-    antes: 7800,
-    categoria: "Organización",
-    descripcion: "Para lapiceras, celular y notas. Suma orden a tu espacio.",
+    nombre: "Meccha Chameleon",
+    precio: 44200,
+    antes: 0,
+    categoria: "Figuras",
+    descripcion: "personaje de juego figura oculta",
+    img: "",
+    destacado: true
+  },
+  {
+    nombre: "Regleta flexible",
+    precio: 10400,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "",
     img: ""
   },
   {
-    nombre: "Mate 3D con diseño",
-    precio: 5200,
+    nombre: "Taza de café para bromas",
+    precio: 29900,
     antes: 0,
-    categoria: "Hogar y deco",
-    descripcion: "Liviano y resistente. Elegí tu color favorito.",
+    categoria: "Bromas",
+    descripcion: "alivio del estrés",
     img: ""
   },
   {
-    nombre: "Topper para torta",
-    precio: 3200,
+    nombre: "Flexi Mazorca",
+    precio: 36000,
     antes: 0,
-    categoria: "Personalizados",
-    descripcion: "El texto que quieras para cumpleaños y eventos.",
+    categoria: "Hogar",
+    descripcion: "Flexi Mazorca - Estuche para lápices",
+    img: ""
+  },
+  {
+    nombre: "Gecko Flexible",
+    precio: 1000,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Hexágono Giro Ilusión/Antiestrés 3",
+    precio: 19800,
+    antes: 0,
+    categoria: "Fidgets",
+    descripcion: "Fidget Hexagona",
+    img: ""
+  },
+  {
+    nombre: "SuperLinks",
+    precio: 12600,
+    antes: 0,
+    categoria: "Fidgets",
+    descripcion: "(El Fidget Modular Definitivo de 45°)",
+    img: ""
+  },
+  {
+    nombre: "Tela antiestrés ultra flexible",
+    precio: 3500,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "(Forma de hexágono de la NASA)",
+    img: ""
+  },
+  {
+    nombre: "Flyppo - Hipopótamo Flexible",
+    precio: 30200,
+    antes: 0,
+    categoria: "Flexi",
+    descripcion: "Juguete antiestrés, juguete y portatarjetas",
+    img: "",
+    destacado: true
+  },
+  {
+    nombre: "Aqua Pen",
+    precio: 2200,
+    antes: 0,
+    categoria: "Bromas",
+    descripcion: "Bolígrafo de Broma de Agua",
+    img: ""
+  },
+  {
+    nombre: "Agarra Chips",
+    precio: 10400,
+    antes: 0,
+    categoria: "Bromas",
+    descripcion: "Comiendo con estilo",
+    img: ""
+  },
+  {
+    nombre: "Hexágono elástico grande para ansiedad",
+    precio: 18900,
+    antes: 0,
+    categoria: "Fidgets",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Fidget Paramétrico de Cubo Redondeado 4x4",
+    precio: 10900,
+    antes: 0,
+    categoria: "Fidgets",
+    descripcion: "",
+    img: ""
+  },
+  {
+    nombre: "Cubo Infinito",
+    precio: 9100,
+    antes: 0,
+    categoria: "Fidgets",
+    descripcion: "Presentando el Cubo Infinito — una fascinante creación de impresión en el sitio hecha de 16 mini-cubos interconectados, diseñada para girar, doblar, voltear y fluir en innumerables formas hipnóticas",
     img: ""
   }
 ];
